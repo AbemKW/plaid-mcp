@@ -1,0 +1,14 @@
+# plaid-mcp
+
+# Secrets — never committed
+.env
+tokens.enc.json
+
+# Build output
+dist/
+
+# Node
+node_modules/
+
+# Logs
+*.log

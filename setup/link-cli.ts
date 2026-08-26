@@ -62,7 +62,7 @@ async function main() {
   console.log('\nCreating Plaid Link token...');
   const linkTokenRes = await plaidClient.linkTokenCreate({
     user: { client_user_id: 'local-personal-user' },
-    client_name: 'Life.exe Finance',
+    client_name: process.env['PLAID_CLIENT_NAME'] ?? 'Personal Finance MCP',
     products: [Products.Transactions],
     optional_products: [Products.Investments, Products.Liabilities],
     country_codes: [CountryCode.Us],
@@ -84,7 +84,7 @@ async function main() {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Link Bank Account — Life.exe</title>
+  <title>Link Bank Account</title>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 500px; margin: 80px auto; text-align: center; }
     button { padding: 14px 28px; font-size: 16px; background: #00b4b4; color: white; border: none; border-radius: 8px; cursor: pointer; }

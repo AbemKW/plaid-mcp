@@ -1,10 +1,5 @@
 /**
- * client.ts — Plaid API client singleton.
- *
- * TypeScript lesson: We export a single `plaidClient` constant that is
- * instantiated once when the module is first imported. Any file that does
- * `import { plaidClient } from './client.js'` gets the same instance.
- * This is the module singleton pattern — no class needed.
+ * client.ts — Plaid API client instance.
  */
 
 import { Configuration, PlaidApi, PlaidEnvironments } from 'plaid';

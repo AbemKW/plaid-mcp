@@ -1,16 +1,11 @@
 /**
- * tokens.ts — Read and write the encrypted access tokens file.
+ * tokens.ts — Read and write encrypted access tokens.
  *
- * This is the ONLY thing we persist to disk. The file is a JSON object
- * mapping item_id → { institution_name, access_token_enc }.
+ * Persists encrypted tokens to disk as a JSON map:
+ * item_id -> { institution_id, institution_name, access_token_enc, added_at }.
  *
- * Encryption: AES-256-GCM using Node's built-in `crypto` module.
- * Format of each encrypted value: "base64(iv):base64(authTag):base64(ciphertext)"
- *
- * TypeScript lesson:
- *   - `interface` defines a named object shape (like a dataclass without behavior)
- *   - `Record<string, T>` = dictionary with string keys and values of type T
- *   - `fs.existsSync` — synchronous file check, safe here since it's startup-only
+ * Encryption: AES-256-GCM using Node crypto.
+ * Payload format: "base64(iv):base64(authTag):base64(ciphertext)"
  */
 
 import crypto from 'crypto';

@@ -1,19 +1,8 @@
 /**
  * index.ts — MCP Server entry point.
  *
- * This is what Life.exe runs. It:
- *   1. Creates an MCP Server instance
- *   2. Registers all tools (each with a name, description, input schema, handler)
- *   3. Connects via stdio transport (stdin/stdout — Life.exe talks to us this way)
- *
- * TypeScript lesson: The MCP SDK uses Zod for input validation.
- * Zod is a schema library — `z.object({ foo: z.string() })` means "an object
- * with a string field 'foo'". The SDK uses these schemas to validate tool
- * inputs before calling your handler, AND to generate the JSON Schema that
- * the LLM sees so it knows how to call the tool.
- *
- * IMPORTANT: Never use console.log() in an MCP stdio server — stdout is
- * the communication channel. Use console.error() for debug logging (stderr).
+ * Configures the MCP server, registers financial tool handlers with Zod schema validation,
+ * and initializes stdio communication for MCP clients.
  */
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -36,9 +25,6 @@ const server = new McpServer({
 
 // ─── Helper: wrap tool handlers with error handling ───────────────────────────
 
-// TypeScript lesson: generics. `toolHandler<T>` is a function that takes
-// an async function returning T and wraps it. The `<T>` makes it work for
-// any return type. Think of it like Python's generic TypeVar.
 function toolHandler<T>(fn: () => Promise<T>) {
   return async () => {
     try {

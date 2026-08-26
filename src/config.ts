@@ -1,15 +1,12 @@
 /**
  * config.ts — Environment configuration
- *
- * TypeScript lesson: `process.env` reads environment variables — identical
- * to Python's `os.environ`. The `dotenv/config` import auto-loads the .env file.
  */
 
 import 'dotenv/config';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// ESM equivalent of __dirname (not available in ES modules by default)
+// ESM equivalent of __dirname
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
@@ -25,8 +22,6 @@ export const config = {
   plaid: {
     clientId: requireEnv('PLAID_CLIENT_ID'),
     secret: requireEnv('PLAID_SECRET'),
-    // TypeScript: `as 'sandbox' | 'production'` narrows the type from generic string
-    // so the compiler catches typos (e.g. 'prodution') at build time.
     env: (process.env['PLAID_ENV'] ?? 'sandbox') as 'sandbox' | 'production',
   },
   encryption: {

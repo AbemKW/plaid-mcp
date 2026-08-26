@@ -1,17 +1,7 @@
 /**
  * transactions.ts — Transaction query tools.
  *
- * We use /transactions/sync to fetch transactions but WITHOUT storing
- * a cursor — every call re-fetches the requested window of history.
- * This is simpler for personal use: no sync state to manage, always fresh.
- *
- * For date-range queries we paginate through all results and return them.
- * 90 days = typically 200-400 transactions = 1-2 API calls. Fast enough.
- *
- * TypeScript lesson: Function parameters with `?` are optional.
- * `since?: string` means the parameter may be omitted entirely (unlike
- * Python where you'd write `since: str = None`). TypeScript distinguishes
- * between "not provided" (undefined) and "explicitly null".
+ * Fetches transactions across linked institutions with filtering and pagination.
  */
 
 import { plaidClient } from '../plaid/client.js';

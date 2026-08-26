@@ -1,12 +1,7 @@
 /**
  * accounts.ts — Account and balance tools.
  *
- * Every function here calls Plaid live and returns the result directly.
- * No caching, no database — just fresh data from the API.
- *
- * TypeScript lesson: `Promise<T>` means "this async function returns T".
- * When you see `async function foo(): Promise<Bar>`, think of Python's
- * `async def foo() -> Bar:`. The `await` keyword is identical to Python's.
+ * Calls Plaid live and returns fresh account and balance data.
  */
 
 import { plaidClient } from '../plaid/client.js';
@@ -25,8 +20,7 @@ export async function listAccounts() {
     return { accounts: [], message: 'No linked accounts. Run `npm run link-account` first.' };
   }
 
-  // Fetch from all institutions in parallel.
-  // Promise.all([p1, p2, p3]) = asyncio.gather(p1, p2, p3) in Python.
+  // Fetch from all institutions in parallel
   const responses = await Promise.all(
     itemIds.map(async (item_id) => {
       const accessToken = getToken(item_id);

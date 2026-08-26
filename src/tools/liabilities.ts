@@ -1,13 +1,8 @@
 /**
  * liabilities.ts — Credit card and loan tools.
  *
- * /liabilities/get returns detailed data that /accounts/get doesn't:
- * APR, minimum payments, due dates, statement balances, loan terms.
- *
- * TypeScript lesson: The `??` operator is "nullish coalescing" — it returns
- * the right side only if the left is null or undefined (not 0 or '').
- * It's like Python's `or` but safer for numbers: `0 ?? 'default'` → 0
- * whereas `0 or 'default'` → 'default' in Python (a common bug source).
+ * Calls /liabilities/get to retrieve detailed liability data:
+ * APR, minimum payments, due dates, statement balances, and loan terms.
  */
 
 import { plaidClient } from '../plaid/client.js';

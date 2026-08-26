@@ -6,7 +6,6 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "deploy": "tsc && echo 'Built. Restart Life.exe to reload the MCP server.'",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "link-account": "tsx setup/link-cli.ts",
